@@ -1,0 +1,2 @@
+# Allow cameraserver to read camera ALS/CCT calibration properties
+get_prop(cameraserver, vendor_lsccm_prop)

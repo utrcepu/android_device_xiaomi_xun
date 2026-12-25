@@ -1,0 +1,2 @@
+# Allow camera HAL to publish ALS/CCT calibration properties
+set_prop(hal_camera_default, vendor_lsccm_prop)

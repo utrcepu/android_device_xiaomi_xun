@@ -1,0 +1,2 @@
+# Freeform (Stage B — uncomment with LMOFreeform)
+# allow system_app lmo_freeform_service:service_manager find;

@@ -1,0 +1,33 @@
+# Audio
+af.fast_track_multiplier=1
+audio.deep_buffer.media=true
+audio.offload.min.duration.secs=30
+audio.sys.mute.latency.factor=2
+audio.sys.offload.pstimeout.secs=3
+ro.af.client_heap_size_kbyte=7168
+
+# Bluetooth
+persist.bluetooth.disableabsvol=true
+persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac
+
+# LMKD
+ro.lmk.kill_heaviest_task=true
+ro.lmk.swap_util_max=90
+ro.lmk.thrashing_limit=30
+ro.lmk.thrashing_limit_decay=25
+ro.lmk.thrashing_limit_critical=30
+ro.lmk.psi_complete_stall_ms=120
+ro.lmk.psi_partial_stall_ms=50
+ro.lmk.filecache_min_kb=300000
+
+# Netflix
+ro.netflix.channel=004ee050-1a17-11e9-bb61-6f1da27fb55b
+ro.netflix.signup=1
+
+# Google Keyboard (Gboard) tablet optimization (sw686dp split/toolbar/Material You)
+ro.com.google.ime.bs_theme=true
+ro.com.google.ime.theme_id=5
+ro.com.google.ime.kb_pad_port_b=8
+ro.com.google.ime.kb_pad_land_b=6
+ro.com.google.ime.height_ratio=1.0
+ro.com.google.ime.corner_key_r=10

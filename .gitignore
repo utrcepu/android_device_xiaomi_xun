@@ -1,0 +1,7 @@
+# Jangan commit APK prebuilt besar atau kunci privat
+prebuilt/*.apk
+prebuilt/**/*.apk
+*.pk8
+*.pem
+*.keystore
+*.jks

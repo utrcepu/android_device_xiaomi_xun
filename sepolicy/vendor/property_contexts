@@ -1,0 +1,2 @@
+# Camera ALS / LSC calibration properties
+vendor.lsccm.    u:object_r:vendor_lsccm_prop:s0

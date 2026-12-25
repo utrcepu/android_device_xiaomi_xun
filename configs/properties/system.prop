@@ -1,0 +1,54 @@
+# Wi-Fi Only Tablet (no cellular RIL modem; keeps AOSP Telephony stubs idle for GMS/app compat)
+ro.radio.noril=yes
+
+# CNE (disabled on Wi-Fi only tablet to prevent cellular/Wi-Fi handover wakelocks)
+persist.vendor.cne.feature=0
+
+# Disable MTE Async for system server
+arm64.memtag.process.system_server=off
+
+# Ftrace
+persist.debug.ftrace_events_disable=Yes
+
+# Fwk-Detect
+ro.vendor.qti.va_aosp.support=1
+
+# Graphics
+debug.sf.disable_backpressure=1
+ro.gfx.driver.0=com.xiaomi.ugd
+ro.surface_flinger.supports_background_blur=0
+
+# Hint Manager (disabled: SM6225 perf-hal 2.3 lacks 0x104E ADPF boost hint)
+debug.hwui.use_hint_manager=false
+
+# HWUI
+debug.hwui.skia_atrace_enabled=false
+
+# Media
+media.aac_51_output_enabled=true
+media.stagefright.audio.deep=false
+media.stagefright.enable-aac=true
+media.stagefright.enable-fma2dp=true
+media.stagefright.enable-http=true
+media.stagefright.enable-player=true
+media.stagefright.enable-qcp=true
+media.stagefright.enable-scan=true
+media.stagefright.thumbnail.prefer_hw_codecs=true
+ro.media.recorder-max-base-layer-fps=60
+
+# SdCardFS
+persist.sys.fuse.passthrough.enable=true
+
+# SSR
+persist.vendor.ssr.enable_ramdumps=1
+persist.vendor.ssr.restart_level=ALL_ENABLE
+
+# Updater
+lineage.updater.uri=https://raw.githubusercontent.com/roms-experimental/OTA/refs/heads/lineageos/xun.json
+
+# USB
+ro.boot.usb.dwc3_msm=4e00000.ssusb
+
+# Wi-Fi Display
+persist.debug.wfd.enable=1
+persist.sys.wfd.virtual=0
