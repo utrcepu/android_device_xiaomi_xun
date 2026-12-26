@@ -179,8 +179,9 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOOT_SECURITY_PATCH := 2026-03-05
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
-# Sepolicy (point directly to sm6225 tree on LineageOS 24.0)
+# Sepolicy (point directly to sm6225 tree on LineageOS 24.0 + Lineage QCOM vendor rules/labels)
 include device/qcom/sepolicy_vndr/sm6225/SEPolicy.mk
+include device/lineage/sepolicy/qcom/sepolicy.mk
 include device/xiaomi/sepolicy/SEPolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
