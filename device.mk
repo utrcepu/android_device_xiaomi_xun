@@ -42,9 +42,9 @@ PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
 
-# ANT+
-PRODUCT_PACKAGES += \
-    AntHalService-Soong
+# ANT+ (external/ant-wireless/ant_client removed in LineageOS 24.0; unused on Wi-Fi tablet)
+# PRODUCT_PACKAGES += \
+#     AntHalService-Soong
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -231,7 +231,7 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/bbc/current_now)
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,3600)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,0)
-$(call soong_config_set,lineage_health,charging_control_supports_bypass,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -375,6 +375,7 @@ PRODUCT_PACKAGES += \
 # WiFi Display
 PRODUCT_PACKAGES += \
     libnl \
+    libwfd_audio_shim \
     libwfdaac_vendor
 
 PRODUCT_BOOT_JARS += \

@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libwfd_audio_shim",
+    srcs: ["libwfd_audio_shim.cpp"],
+    shared_libs: [
+        "android.media.audio.common.types-V5-cpp",
+        "audioclient-types-aidl-cpp",
+        "libaudiobase",
+        "libaudioclient",
+        "libaudiofoundation",
+        "libutils",
+    ],
+    system_ext_specific: true,
+}
