@@ -147,8 +147,8 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
-# GApps are built inline in product/system_ext; skip 1.18 GB empty sideload reserve
-WITHOUT_RESERVED_SIZE := true
+# Reserve space in product/system/system_ext so MindTheGapps can be sideloaded on Vanilla builds
+# (BoardConfigReservedSize.mk automatically skips this if WITH_GMS=true)
 -include vendor/lineage/config/BoardConfigReservedSize.mk
 
 # Platform

@@ -3,7 +3,7 @@
 Branch `lineage-24.0` ini berisi **Base Bersih Vanilla** untuk **LineageOS 24.0 (Android 17 / `cp2a`, `CP2A.260605.016`)** berbasis firmware resmi **HyperOS 2 `OS2.0.209.0.VMUMIXM`** (kernel GKI `5.15.178`).
 
 - Halaman rilis & panduan: **[utrcepu.github.io](https://utrcepu.github.io/)**
-- Unduhan build terbaru (`r5`): **[GitHub Releases](https://github.com/utrcepu/android_device_xiaomi_xun/releases)** *(hanya build terbaru yang di-host sebagai `.zip`; build sebelumnya dicatat di [CHANGELOG.md](CHANGELOG.md))*
+- Unduhan build terbaru (`r6`): **[GitHub Releases](https://github.com/utrcepu/android_device_xiaomi_xun/releases)** *(hanya build terbaru + 5 image komponennya yang di-host; build sebelumnya dicatat di [CHANGELOG.md](CHANGELOG.md))*
 - Manifest lokal (1× `repo sync`, tanpa patch manual): **[utrcepu/local_manifests](https://github.com/utrcepu/local_manifests)**
 
 > Build LineageOS 22.2 (Android 15 QPR2) disimpan lokal dan tidak diunggah ke GitHub.
@@ -20,7 +20,7 @@ Branch `lineage-24.0` ini berisi **Base Bersih Vanilla** untuk **LineageOS 24.0 
 | **Konektivitas** | Wi-Fi Only (`wcn3950`), Bluetooth (`cherokee`) |
 | **Shipped Android** | Android 13 (API 33) |
 
-## Status Base Bersih (`r5`, SELinux Enforcing)
+## Status Base Bersih (`r6`, SELinux Enforcing)
 
 ### Terverifikasi Berjalan Normal
 - **SELinux `Enforcing`**, `0` ANR, `0` system crash, `0` tombstone baru.
@@ -30,6 +30,7 @@ Branch `lineage-24.0` ini berisi **Base Bersih Vanilla** untuk **LineageOS 24.0 
 - **Touchscreen Multi-Panel (Unified Build):** mendukung panel Tianma (`NT36532`) serta Huaxing & BOE (`FT8203`) dalam satu ROM.
 - **Mode Desktop & Tablet:** RRO aktif (`max 5` jendela, `240 dpi` / `sw800dp`, `avoidGfxAccel=true`).
 - **Wi-Fi Only Cleanup:** 9 APK seluler mati dan properti ODM usang sudah dibersihkan.
+- **Ruang Sideload GApps (`BoardConfigReservedSize.mk`):** `product` (`1,133.3 MiB` bebas), `system_ext` (`90.4 MiB` bebas), dan `system` (`91.3 MiB` bebas) siap untuk sideload **MindTheGapps 17** (`cinnamonbun`).
 - **Fitur lain:** 81 suara sistem RiceDroid, True AC Bypass (`SC89890H`), `s2idle` deep sleep, `sconfig=0`, `IDisplayConfig`/`hal_health_default` bersih dari AVC, dan `lineage.updater.uri` dinonaktifkan.
 
 ### Keterbatasan yang Diketahui
