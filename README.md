@@ -1,6 +1,10 @@
 # Device tree for Xiaomi Redmi Pad SE (`xun`) — LineageOS 24.0 (Android 17)
 
-Branch `lineage-24.0` ini disiapkan khusus untuk **LineageOS 24.0 (Android 17 / `cp2a`)** berbasis firmware **HyperOS 2 `OS2.0.209.0.VMUMIXM`** (kernel GKI `5.15.178`).
+Branch `lineage-24.0` ini berisi **Base Bersih Vanilla** untuk **LineageOS 24.0 (Android 17 / `cp2a`, `CP2A.260605.016`)** berbasis firmware resmi **HyperOS 2 `OS2.0.209.0.VMUMIXM`** (kernel GKI `5.15.178`).
+
+- Halaman rilis & panduan: **[utrcepu.github.io](https://utrcepu.github.io/)**
+- Unduhan build terbaru (`r5`): **[GitHub Releases](https://github.com/utrcepu/android_device_xiaomi_xun/releases)** *(hanya build terbaru yang di-host sebagai `.zip`; build sebelumnya dicatat di [CHANGELOG.md](CHANGELOG.md))*
+- Manifest lokal (1× `repo sync`, tanpa patch manual): **[utrcepu/local_manifests](https://github.com/utrcepu/local_manifests)**
 
 > Build LineageOS 22.2 (Android 15 QPR2) disimpan lokal dan tidak diunggah ke GitHub.
 
@@ -9,31 +13,53 @@ Branch `lineage-24.0` ini disiapkan khusus untuk **LineageOS 24.0 (Android 17 / 
 | Komponen | Spesifikasi |
 | :--- | :--- |
 | **SoC** | Qualcomm Snapdragon 680 (`SM6225` / `bengal` / `khaje`) |
-| **CPU** | Octa-core (4×2.4 GHz Kryo 265 Gold & 4×1.9 GHz Kryo 265 Silver) |
-| **GPU** | Adreno 610 |
+| **CPU / GPU** | Octa-core (4×2.4 GHz + 4×1.9 GHz Kryo 265) / Adreno 610 |
 | **RAM / Storage** | 4/6/8 GB RAM + zRAM 3 GB LZ4 / 128/256 GB eMMC + microSDXC |
 | **Layar** | 11.0" IPS LCD `1200 × 1920`, `30/48/50/60/90 Hz`, `240 dpi` (`sw800dp`) |
 | **Baterai / Charger** | Li-Po 8000 mAh, `SC89890H` NVDC True AC Bypass |
 | **Konektivitas** | Wi-Fi Only (`wcn3950`), Bluetooth (`cherokee`) |
 | **Shipped Android** | Android 13 (API 33) |
 
-## Penyesuaian Stage A (Vanilla Bring-up `lineage-24.0`)
+## Status Base Bersih (`r5`, SELinux Enforcing)
 
-- Tanpa `prebuilt/` APK besar (`Chromium`/`Gboard`/`FossifyGallery`) agar repo ringan (`~21 MB`).
-- Tanpa inline `vendor/gapps` (Vanilla; MindTheGapps `cinnamonbun` opsional di `local_manifests`).
-- `BoardConfig.mk` mengarah langsung ke `device/qcom/sepolicy_vndr/sm6225/SEPolicy.mk`.
-- `fastbootd` bawaan LineageOS 24.0 (tidak dideklarasikan ganda).
-- `LMOFreeform` & `ParanoidSense` dinonaktifkan sementara untuk Stage A (siap diaktifkan pada Stage B setelah adaptasi API Android 17).
-- Mempertahankan: paket 81 suara sistem **RiceDroid**, tuning `XiaomiDolby` utuh, True AC Bypass (`SC89890H`), kalibrasi sentuh & GPT microSD recovery (`ROTATION_RIGHT`), `240 dpi`, `WorkDuration` VSync, `sconfig=0`, dan tuning WALT/zRAM.
+### Terverifikasi Berjalan Normal
+- **SELinux `Enforcing`**, `0` ANR, `0` system crash, `0` tombstone baru.
+- **Screen Record SystemUI:** berjalan mulus pada AVC & HEVC (`1742×1088` landscape / `1088×1740` portrait), termasuk audio internal (`audio/mp4a-latm`), tersimpan lengkap & playable.
+- **Boot lebih cepat:** menghapus `wait /dev/qg` (timeout `5009 ms`) dan menonaktifkan `vendor.hvdcp_opti` (tidak sesuai PMIC `nopmi_chg`/`SC89890H`).
+- **XiaomiDolby:** live (`DAP_offload`, `dax-default.xml` 100% asli tanpa modifikasi).
+- **Touchscreen Multi-Panel (Unified Build):** mendukung panel Tianma (`NT36532`) serta Huaxing & BOE (`FT8203`) dalam satu ROM.
+- **Mode Desktop & Tablet:** RRO aktif (`max 5` jendela, `240 dpi` / `sw800dp`, `avoidGfxAccel=true`).
+- **Wi-Fi Only Cleanup:** 9 APK seluler mati dan properti ODM usang sudah dibersihkan.
+- **Fitur lain:** 81 suara sistem RiceDroid, True AC Bypass (`SC89890H`), `s2idle` deep sleep, `sconfig=0`, `IDisplayConfig`/`hal_health_default` bersih dari AVC, dan `lineage.updater.uri` dinonaktifkan.
 
-## Repositori Terkait (`utrcepu`, branch `lineage-24.0`)
+### Keterbatasan yang Diketahui
+- Sensor cahaya bawaan adalah **virtual ALS (`qualcomm`)** tanpa kurva `<autoBrightness>` terkalibrasi.
+- `UserAspectRatio` (`4:3` / `3:2` / `Half screen`) tidak membentuk *letterbox* pada layar rasio `16:10` sesuai rumus `minAspectRatio` AOSP.
+- Build ini bersifat **Vanilla** (tanpa GApps inline; MindTheGapps `cinnamonbun` opsional).
+- Fitur tambahan (`LMOFreeform`, `FossifyGallery`, `ParanoidSense`) dipisahkan untuk proyek *Lineage Tablet Enhanced* mendatang.
 
-- Manifest lokal: `https://github.com/utrcepu/local_manifests`
-- Kernel prebuilt: `https://github.com/utrcepu/android_device_xiaomi_xun-kernel`
-- Vendor blobs + firmware + `XiaomiDolby`: `https://github.com/utrcepu/android_vendor_xiaomi_xun`
-- SEPolicy Xiaomi: `https://github.com/utrcepu/android_device_xiaomi_sepolicy`
-- *(Stage B opsional)* Sidebar / Floating Window: `https://github.com/utrcepu/packages_apps_LMOFreeform`
+## Cara Build (`1× repo sync`)
+
+```bash
+mkdir -p lineage-24.0/.repo/local_manifests && cd lineage-24.0
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --depth=1
+curl -fsSL https://raw.githubusercontent.com/utrcepu/local_manifests/lineage-24.0/xun.xml \
+  -o .repo/local_manifests/xun.xml
+repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune -j4
+source build/envsetup.sh
+lunch lineage_xun-cp2a-userdebug
+m bacon -j6
+```
+
+## Repositori Terkait (`utrcepu`)
+
+- Manifest lokal: [local_manifests](https://github.com/utrcepu/local_manifests)
+- Kernel prebuilt: [android_device_xiaomi_xun-kernel](https://github.com/utrcepu/android_device_xiaomi_xun-kernel)
+- Vendor blobs + `XiaomiDolby`: [android_vendor_xiaomi_xun](https://github.com/utrcepu/android_vendor_xiaomi_xun)
+- SEPolicy Xiaomi: [android_device_xiaomi_sepolicy](https://github.com/utrcepu/android_device_xiaomi_sepolicy)
+- *(Stage B opsional)* Sidebar / Floating Window: [packages_apps_LMOFreeform](https://github.com/utrcepu/packages_apps_LMOFreeform)
+- 9 fork upstream terpatch (`branch: lineage-24.0-xun`), termasuk fix Screen Record di [android_frameworks_base](https://github.com/utrcepu/android_frameworks_base/tree/lineage-24.0-xun).
 
 ## Lisensi & Kredit
 
-`Apache-2.0` — berbasis tree `Xiaomi-Redmi-Pad-SE-Resources` & **LineageOS Project**, dengan paket audio dari **RisingTechOSS / RiceDroid**.
+`Apache-2.0` — berbasis tree [Xiaomi-Redmi-Pad-SE-Resources](https://github.com/Xiaomi-Redmi-Pad-SE-Resources) & **LineageOS Project**, dengan paket audio dari **RisingTechOSS / RiceDroid**.

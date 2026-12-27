@@ -6,6 +6,9 @@ genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform
 # PMIC sysfs nodes
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/qcom-battery/odm_battery/batt_manufacturer    u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/iio:device3                                   u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-006a/iio:device0    u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a88000.i2c/i2c-1/1-0055/iio:device2    u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-0060/iio:device4    u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-006a/power_supply/bbc    u:object_r:vendor_sysfs_battery_supply:s0
 
 # Touchscreen

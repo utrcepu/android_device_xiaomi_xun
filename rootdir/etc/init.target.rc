@@ -205,8 +205,7 @@ on boot
     setprop vendor.usb.qdss.inst.name "qdss_sw"
     setprop vendor.usb.controller 4e00000.dwc3
     setprop persist.sys.offlinelog.poweroff_charger_log true
-    wait /dev/qg
-    start vendor.hvdcp_opti
+    # xun uses Xiaomi nopmi_chg/SC89890H/sh366101 (no /dev/qg or Qualcomm SMB5/QG PMIC)
 
 #Start mi_thermald
     start mi_thermald
@@ -263,6 +262,7 @@ service vendor.hvdcp_opti /system/vendor/bin/hvdcp_opti
     class main
     user root
     group system wakelock
+    disabled
 
 on property:init.svc.vendor.per_mgr=running
     start vendor.per_proxy
