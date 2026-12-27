@@ -76,7 +76,9 @@ blob_fixups: blob_fixups_user_type = {
         'odm/etc/xungs_build.prop',
         'odm/etc/xunis_build.prop',
     ): blob_fixup()
-        .regex_replace('cert', 'model'),
+        .regex_replace('cert', 'model')
+        .regex_replace(r'\nro\.odm\.build\.fingerprint=[^\n]*', '')
+        .regex_replace(r'\nro\.product\.odm\.manufacturer=[^\n]*', ''),
     (
         'vendor/bin/hw/vendor.qti.hardware.display.composer-service',
         'vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service',

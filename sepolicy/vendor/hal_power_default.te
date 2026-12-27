@@ -1,1 +1,2 @@
 allow hal_power_default sysfs_tp_touchfeature:file rw_file_perms;
+hal_client_domain(hal_power_default, hal_graphics_composer)

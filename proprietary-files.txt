@@ -430,7 +430,8 @@ vendor/lib64/hw/vendor.xiaomi.hardware.micharge@1.0-impl.so
 vendor/lib64/vendor.xiaomi.hardware.micharge@1.0.so
 
 # CNE
-vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_symlink
+# CneApp removed (Wi-Fi only tablet)
+# vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_symlink
 vendor/bin/cnd
 vendor/etc/cne/wqeclient/ATT/ATT_profile1.xml
 vendor/etc/cne/wqeclient/ATT/ATT_profile2.xml
@@ -598,7 +599,8 @@ system_ext/lib64/libdpmframework.so
 system_ext/lib64/libdpmtcm.so
 system_ext/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so
 system_ext/lib64/vendor.qti.hardware.dpmservice@1.0.so
-system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk
+# dpmserviceapp removed (Wi-Fi only tablet)
+# system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk
 vendor/bin/dpmQmiMgr
 vendor/bin/vendor.dpmd
 vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so;MODULE_SUFFIX=_vendor
@@ -793,7 +795,8 @@ system_ext/framework/com.android.hotwordenrollment.common.util.jar
 # IMS ( system )
 system/lib/vendor.qti.diaghal-V1-ndk.so
 system/lib64/vendor.qti.diaghal-V1-ndk.so
-system_ext/app/ImsRcsService/ImsRcsService.apk
+# ImsRcsService removed (Wi-Fi only tablet)
+# system_ext/app/ImsRcsService/ImsRcsService.apk
 system_ext/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml
 system_ext/etc/permissions/vendor.qti.ims.rcsservice.xml
 system_ext/etc/sysconfig/qti_telephony_system_packages_config.xml
@@ -822,7 +825,8 @@ system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/li
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
-system_ext/priv-app/ims/ims.apk
+# ims removed (Wi-Fi only tablet)
+# system_ext/priv-app/ims/ims.apk
 
 # IMS ( vendor )
 vendor/lib64/com.qualcomm.qti.imscmservice@1.0.so
@@ -1079,8 +1083,8 @@ vendor/lib64/libspcom.so
 vendor/bin/hw/vendor.qti.psiclient@1.0-service
 vendor/etc/init/vendor.qti.psiclient@1.0-service.rc
 
-# QCC
-system_ext/app/QCC/QCC.apk
+# QCC removed (Wi-Fi only tablet telemetry)
+# system_ext/app/QCC/QCC.apk
 system_ext/bin/qccsyshal@1.2-service
 system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc
 system_ext/etc/permissions/com.qti.qcc.vendor_qcc.xml
@@ -1167,7 +1171,8 @@ vendor/lib64/libsoc_helper_jni.so
 system/etc/permissions/privapp-permissions-qti.xml
 system/etc/sysconfig/qti_whitelist.xml
 system/framework/tcmclient.jar
-product/app/uimgbaservice/uimgbaservice.apk
+# uimgbaservice removed (Wi-Fi only tablet)
+# product/app/uimgbaservice/uimgbaservice.apk
 product/etc/permissions/UimGba.xml
 product/etc/permissions/UimGbaManager.xml
 product/etc/permissions/UimService.xml
@@ -1175,13 +1180,15 @@ product/framework/uimgbalibrary.jar
 product/framework/uimgbamanagerlibrary.jar
 product/framework/uimservicelibrary.jar
 system_ext/app/DeviceInfo/DeviceInfo.apk
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
-system_ext/app/atfwd/atfwd.apk
+# QtiTelephonyService & atfwd removed (Wi-Fi only tablet)
+# system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+# system_ext/app/atfwd/atfwd.apk
 system_ext/etc/permissions/privapp-permissions-qti-system-ext.xml
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/qti_permissions.xml
 system_ext/framework/qcrilhook.jar
-vendor/app/IWlanService/IWlanService.apk
+# IWlanService removed (Wi-Fi only tablet)
+# vendor/app/IWlanService/IWlanService.apk
 vendor/bin/irsc_util
 vendor/bin/ks
 vendor/bin/qrtr-cfg

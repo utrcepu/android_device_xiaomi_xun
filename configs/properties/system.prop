@@ -43,8 +43,8 @@ persist.sys.fuse.passthrough.enable=true
 persist.vendor.ssr.enable_ramdumps=1
 persist.vendor.ssr.restart_level=ALL_ENABLE
 
-# Updater
-lineage.updater.uri=https://raw.githubusercontent.com/roms-experimental/OTA/refs/heads/lineageos/xun.json
+# Updater (disabled until a LineageOS 24.0 OTA JSON feed is published)
+# lineage.updater.uri=https://raw.githubusercontent.com/roms-experimental/OTA/refs/heads/lineageos/xun.json
 
 # USB
 ro.boot.usb.dwc3_msm=4e00000.ssusb

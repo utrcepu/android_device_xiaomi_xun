@@ -47,13 +47,13 @@
          will not debounce light sensor readings -->
     <integer name="config_lightSensorWarmupTime">200</integer>
 
-    <!-- Enable Desktop Mode / Freeform Windowing on Redmi Pad SE (controlled via QS Tile & Nav Settings) -->
+    <!-- Enable Android 17 native Desktop Mode / Freeform Windowing on internal tablet display -->
     <bool name="config_isDesktopModeSupported">true</bool>
-    <bool name="config_dragToMaximizeInDesktopMode">true</bool>
-    <bool name="config_enableAppHandle">false</bool>
+    <bool name="config_canInternalDisplayHostDesktops">true</bool>
+    <bool name="config_isDesktopModeDevOptionSupported">true</bool>
     <integer name="config_maxDesktopWindowingActiveTasks">5</integer>
 
-    <!-- Enable native Android 15 Contextual Search (Circle to Search);
+    <!-- Enable native Contextual Search (Circle to Search);
          GmsOverlay provides the QPR2 omni.enable_cs_helper / omni.enable_vis keys -->
     <string name="config_defaultContextualSearchPackageName" translatable="false">com.google.android.googlequicksearchbox</string>
     <bool name="config_searchAllEntrypointsEnabledDefault">true</bool>
@@ -65,7 +65,7 @@
     <integer name="config_keyChordPowerVolumeUp">2</integer>
     <bool name="config_assistTouchGestureEnabledDefault">true</bool>
 
-    <!-- Native Android 15 Tablet Mode compatibility: per-app Aspect Ratio override
+    <!-- Native Tablet Mode compatibility: per-app Aspect Ratio override
          (Full screen, Half screen, 16:9, 4:3, 3:2) + polished rounded letterbox & reachability -->
     <bool name="config_appCompatUserAppAspectRatioSettingsIsEnabled">true</bool>
     <bool name="config_appCompatUserAppAspectRatioFullscreenIsEnabled">true</bool>

@@ -164,7 +164,7 @@ TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/configs/properties/system_ext.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/properties/vendor.prop
 
 # Power
-TARGET_TAP_TO_WAKE_NODE := "/proc/tp_gesture"
+$(call soong_config_set,qtipower,tap_to_wake_node,/proc/tp_gesture)
 
 # Recovery
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
