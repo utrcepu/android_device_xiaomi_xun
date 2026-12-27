@@ -38,6 +38,21 @@ Branch `lineage-24.0` ini berisi **Base Bersih Vanilla** untuk **LineageOS 24.0 
 - Build ini bersifat **Vanilla** (tanpa GApps inline; MindTheGapps `cinnamonbun` opsional).
 - Fitur tambahan (`LMOFreeform`, `FossifyGallery`, `ParanoidSense`) dipisahkan untuk proyek *Lineage Tablet Enhanced* mendatang.
 
+## Catatan Firmware, Instalasi & Disclaimer
+
+- **Firmware sudah dibundel inline:** seluruh 15 partisi firmware A/B **`OS2.0.209.0.VMUMIXM`** (`abl`, `bluetooth`, `devcfg`, `dsp`, `featenabler`, `hyp`, `imagefv`, `keymaster`, `modem`, `qupfw`, `rpm`, `tz`, `uefisecapp`, `xbl`, `xbl_config`) sudah masuk ke dalam `payload.bin` ZIP ROM. **Tidak perlu flash firmware terpisah.** *(Pengguna MIUI 14 / HyperOS 1 yang sangat lama opsional dapat update ke HyperOS 2 bila mengalami kendala awal.)*
+- **Partisi `recovery` terpisah:** `xun` memakai `BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true`. Instalasi pertama kali dari stock memakai:
+  ```bash
+  fastboot flash boot boot.img
+  fastboot flash init_boot init_boot.img
+  fastboot flash dtbo dtbo.img
+  fastboot flash vendor_boot vendor_boot.img
+  fastboot flash recovery recovery.img
+  fastboot reboot recovery
+  ```
+  Setelah itu: **Factory reset → Format data/factory reset → Apply update → Apply from ADB → `adb sideload <file>.zip`**.
+- **Disclaimer:** build *unofficial* `userdebug` (tanpa spoof Play Integrity / keybox). Risiko *data loss*, *bootloop*, atau batal garansi ditanggung pengguna. **Jangan pernah mengunci ulang (*relock*) bootloader** pada custom ROM.
+
 ## Cara Build (`1× repo sync`)
 
 ```bash
