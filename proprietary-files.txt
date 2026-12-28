@@ -530,7 +530,6 @@ vendor/bin/qdcmss|319672e6224e42355e3bb1b479bb1284182ab1b9
 vendor/etc/display/advanced_sf_offsets.xml|de6449ddd7fd4e975ae29ce5aeeda1d6dff275ee
 vendor/etc/init/qdcmss.rc|53d78d686678c4f923a9ec4ace7d4d3575b13788
 vendor/etc/init/vendor.display.color@1.0-service.rc|5ad673f879b3685a0e79b5633437e5499cb94f48
-vendor/lib/sns_client_example.so|58debcdec064bd1d363a222d48fac46dd3c5c659
 vendor/lib64/libdisp-aba.so|0bc9b0528be40344178ee52d89c0d7da2fe56227
 vendor/lib64/libdisplayconfig.qti.so|3e1fbeb87573dd8cfc320a96e795abd96c24cbea
 vendor/lib64/libdisplaydebug.so|3de7e593df71ffc688bcf8282770ad24cf5b7390
@@ -546,12 +545,12 @@ vendor/lib64/libsdedrm.so|368e2be5296c5e18f9e485c2432cdf5256e19be0
 vendor/lib64/libsdm-color.so|680fe545ab05ce4890e2d69b4372bed9dad62c6e
 vendor/lib64/libsdm-colormgr-algo.so|5416176ad6f532de6b6cda33b50b3fe46c6dbc08
 vendor/lib64/libsdm-disp-vndapis.so|29094c69a0fac67b110e4766724ac38fd5cd0f3b
-vendor/lib64/libsdmcore.so|37ec137be1b130479615990c717f8ed946444274|f7ab6fe1b896019555fe244fb094243f8756a4c1
+# Stock xun libsdmcore.so (drops topaz sns_client_example.so dependency incompatible with xun libsnsapi.so)
+vendor/lib64/libsdmcore.so|ab2a54a4460f0a441bcc04650caca0124fef6c4d
 vendor/lib64/libsdmextension.so|7b0d0be8444eb205dceffeac0d95a8a0f34d5216
 vendor/lib64/libsdmutils.so|87f6287c84f9c35d61bf68885a0a6f414484ed8e
 vendor/lib64/libtinyxml.so|28e4630966506fb1a7faf3c9472febf26d28c858
 vendor/lib64/libtinyxml2_1.so|5499ace9f52b0e625613cfffaa612a62aa4a48ff
-vendor/lib64/sns_client_example.so|899ffacbc4aa0e9b5c5f6d2f85bef91971104d7e
 vendor/lib64/vendor.display.color@1.0.so|9b901777c246ea757c6537e48f2b50ac02319e07
 vendor/lib64/vendor.display.color@1.1.so|c6c496d475ae494d7e3d90296b13f007946f9f57
 vendor/lib64/vendor.display.color@1.2.so|a63dac50d78ad2df5e1885ddb63d975fc5111188
