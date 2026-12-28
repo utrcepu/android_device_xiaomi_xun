@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: 2026 utrcepu
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "XunBypass",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    static_libs: [
+        "androidx.core_core",
+        "androidx.appcompat_appcompat",
+        "androidx.preference_preference",
+        "vendor.lineage.health-V2-java",
+    ],
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}

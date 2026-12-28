@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 utrcepu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="bypass_title">Bypass Charging</string>
+    <string name="bypass_tile_label">Bypass Charging</string>
+    <string name="bypass_entry_summary">Daya langsung dari charger (instan, %, suhu, layar, aplikasi)</string>
+
+    <string name="cat_status">Status Langsung</string>
+    <string name="cat_manual">Kontrol Instan</string>
+    <string name="cat_auto_percent">Otomatis Berdasarkan Persentase</string>
+    <string name="cat_auto_conditions">Otomatis Berdasarkan Kondisi</string>
+    <string name="cat_safety">Keamanan</string>
+
+    <string name="status_unplugged">Charger tidak terhubung</string>
+    <string name="status_charging">Mengisi daya normal</string>
+    <string name="status_bypass_active">Bypass aktif</string>
+    <string name="status_safety_floor">Batas aman (&lt;= %1$d%%) — pengisian dipaksa</string>
+    <string name="tile_armed_unplugged">Siaga (belum colok)</string>
+    <string name="tile_safety_floor">Jeda (&lt;= %1$d%%)</string>
+
+    <string name="reason_manual">Bypass Now</string>
+    <string name="reason_pct">Batas %1$d%%</string>
+    <string name="reason_temp">Suhu ≥ %1$d°C</string>
+    <string name="reason_screen_on">Layar menyala</string>
+    <string name="reason_app">App: %1$s</string>
+
+    <string name="hal_enabled">Pengisian aktif</string>
+    <string name="hal_bypass">FCC 0 mA (bypass)</string>
+    <string name="hal_unavailable">Tidak tersedia</string>
+    <string name="bypass_charger_tip">Gunakan charger dinding ≥10W/PD agar arus baterai ~0 mA saat gaming berat.</string>
+
+    <string name="bypass_now_title">Bypass Charging Now</string>
+    <string name="bypass_now_summary">Hentikan pengisian baterai seketika saat tercolok (direset saat reboot)</string>
+
+    <string name="pct_enabled_title">Batas persentase otomatis</string>
+    <string name="pct_enabled_summary">Masuk bypass di target % dan lanjut mengisi di bawah target − 2%</string>
+    <string name="pct_limit_title">Target persentase</string>
+    <string name="pct_limit_summary">Hentikan pengisian di %1$d%%</string>
+
+    <string name="temp_enabled_title">Bypass pelindung suhu</string>
+    <string name="temp_enabled_summary">Masuk bypass saat baterai panas; lanjut mengisi setelah turun 2°C</string>
+    <string name="temp_limit_title">Batas suhu baterai (°C)</string>
+    <string name="temp_limit_summary">Jeda pengisian di %1$d°C</string>
+
+    <string name="screen_on_title">Bypass saat layar menyala</string>
+    <string name="screen_on_summary">Jeda pengisian saat dipakai dan lanjut mengisi otomatis saat layar mati</string>
+
+    <string name="app_trigger_title">Bypass untuk aplikasi / game pilihan</string>
+    <string name="app_trigger_summary">Otomatis aktifkan bypass saat aplikasi terpilih berada di layar depan</string>
+    <string name="app_trigger_pick_title">Pilih aplikasi / game</string>
+    <string name="app_trigger_pick_none">Belum ada aplikasi dipilih</string>
+    <string name="app_trigger_pick_count">%1$d aplikasi dipilih</string>
+
+    <string name="safety_note_title">Pengaman otomatis</string>
+    <string name="safety_note_summary">Bypass diblokir saat baterai ≤15%, otomatis memulihkan pengisian saat charger dicabut, dan menjeda sementara Charging Control bawaan LineageOS agar tidak bentrok. Menegaskan ulang FCC=0 SC89890H setiap pembaruan baterai.</string>
+</resources>

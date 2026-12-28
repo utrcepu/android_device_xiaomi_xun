@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 utrcepu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="bypass_title">Bypass Charging</string>
+    <string name="bypass_tile_label">Bypass Charging</string>
+    <string name="bypass_entry_summary">Power tablet directly from charger (manual, %, temp, screen, apps)</string>
+
+    <string name="cat_status">Live Status</string>
+    <string name="cat_manual">Immediate Control</string>
+    <string name="cat_auto_percent">Auto-Bypass by Percentage</string>
+    <string name="cat_auto_conditions">Auto-Bypass by Condition</string>
+    <string name="cat_safety">Safety</string>
+
+    <string name="status_unplugged">Charger disconnected</string>
+    <string name="status_charging">Normal charging</string>
+    <string name="status_bypass_active">Bypass active</string>
+    <string name="status_safety_floor">Safety limit (&lt;= %1$d%%) — charging forced</string>
+    <string name="tile_armed_unplugged">Armed (unplugged)</string>
+    <string name="tile_safety_floor">Paused (&lt;= %1$d%%)</string>
+
+    <string name="reason_manual">Bypass Now</string>
+    <string name="reason_pct">Limit %1$d%%</string>
+    <string name="reason_temp">Temp ≥ %1$d°C</string>
+    <string name="reason_screen_on">Screen on</string>
+    <string name="reason_app">App: %1$s</string>
+
+    <string name="hal_enabled">Charging enabled</string>
+    <string name="hal_bypass">FCC 0 mA (bypass)</string>
+    <string name="hal_unavailable">Unavailable</string>
+    <string name="bypass_charger_tip">Use a ≥10W/PD wall charger for ~0 mA battery current during heavy gaming.</string>
+
+    <string name="bypass_now_title">Bypass Charging Now</string>
+    <string name="bypass_now_summary">Immediately stop charging the battery while plugged in (resets on reboot)</string>
+
+    <string name="pct_enabled_title">Limit charging percentage</string>
+    <string name="pct_enabled_summary">Enter bypass at target % and resume 2% below it</string>
+    <string name="pct_limit_title">Target percentage</string>
+    <string name="pct_limit_summary">Stop charging at %1$d%%</string>
+
+    <string name="temp_enabled_title">Temperature protection bypass</string>
+    <string name="temp_enabled_summary">Enter bypass when battery heats up; resume 2°C cooler</string>
+    <string name="temp_limit_title">Battery temperature threshold (°C)</string>
+    <string name="temp_limit_summary">Pause charging at %1$d°C</string>
+
+    <string name="screen_on_title">Bypass while screen is on</string>
+    <string name="screen_on_summary">Pause charging during active use and resume automatically when screen turns off</string>
+
+    <string name="app_trigger_title">Bypass for selected apps / games</string>
+    <string name="app_trigger_summary">Automatically enter bypass when chosen apps are in the foreground</string>
+    <string name="app_trigger_pick_title">Choose apps / games</string>
+    <string name="app_trigger_pick_none">No apps selected</string>
+    <string name="app_trigger_pick_count">%1$d app(s) selected</string>
+
+    <string name="safety_note_title">Automatic safeguards</string>
+    <string name="safety_note_summary">Bypass is blocked at or below 15% battery, automatically restores charging when unplugged, and pauses built-in Lineage Charging Control to avoid conflicts. Re-asserts SC89890H FCC=0 on battery updates.</string>
+</resources>

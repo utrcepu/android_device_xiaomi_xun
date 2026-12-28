@@ -282,32 +282,32 @@ echo 0-3 > /dev/cpuset/system-background/cpus
 # Turn off scheduler boost at the end
 echo 0 > /proc/sys/walt/sched_boost
 
-# Modest RT uclamp floor (~12.5%) keeps SurfaceFlinger/RenderThread off 300MHz without heat
-echo 128 > /proc/sys/kernel/sched_util_clamp_min_rt_default
+# Modest RT uclamp floor (~9.4%) keeps SurfaceFlinger/RenderThread responsive with lower idle heat
+echo 96 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # configure governor settings for silver cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-echo 2000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
-echo 500 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
-echo 1516800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-echo 85 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_load
+echo 1500 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
+echo 1000 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
+echo 1190400 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
+echo 90 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_load
 echo 300000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
 echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 
-# configure input boost settings (brief dual-cluster boost to prevent scroll/touch jank)
-echo 1516800 0 0 0 1344000 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-echo 100 > /proc/sys/walt/input_boost/input_boost_ms
+# configure input boost settings (balanced dual-cluster boost to avoid thermal spikes)
+echo 1190400 0 0 0 1056000 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+echo 60 > /proc/sys/walt/input_boost/input_boost_ms
 
-echo 1516800 0 0 0 2208000 0 0 0 > /proc/sys/walt/input_boost/powerkey_input_boost_freq
-echo 400 > /proc/sys/walt/input_boost/powerkey_input_boost_ms
+echo 1516800 0 0 0 1766400 0 0 0 > /proc/sys/walt/input_boost/powerkey_input_boost_freq
+echo 250 > /proc/sys/walt/input_boost/powerkey_input_boost_ms
 
 # configure governor settings for gold cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-echo 2000 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
-echo 500 > /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us
-echo 1344000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
-echo 85 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_load
+echo 1000 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
+echo 2000 > /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us
+echo 1056000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
+echo 90 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_load
 echo 806400 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy4/walt/pl
 echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq

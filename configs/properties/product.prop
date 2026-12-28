@@ -10,6 +10,9 @@ ro.af.client_heap_size_kbyte=7168
 persist.bluetooth.disableabsvol=true
 persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac
 
+# Graphics (Adreno 610: avoid heavy app-launch blur)
+ro.launcher.blur.appLaunch=false
+
 # LMKD
 ro.lmk.kill_heaviest_task=true
 ro.lmk.swap_util_max=90

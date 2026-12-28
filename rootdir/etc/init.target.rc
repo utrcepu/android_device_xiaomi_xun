@@ -213,6 +213,8 @@ on boot
 on property:sys.boot_completed=1
     # Activate Xiaomi thermal-normal.conf profile so mi_thermald throttles smoothly instead of -1 (unset)
     write /sys/class/thermal/thermal_message/sconfig 0
+    # Reduce verbose bq2589x/SC89890H kernel log spam (default debug_mask=4)
+    write /sys/module/bq2589x_charger/parameters/debug_mask 0
 
 on boot && property:persist.vendor.usb.controller.default=*
     setprop vendor.usb.controller ${persist.vendor.usb.controller.default}

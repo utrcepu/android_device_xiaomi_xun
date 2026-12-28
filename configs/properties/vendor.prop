@@ -256,6 +256,7 @@ vendor.power.pasr.enabled=true
 ro.vendor.extension_library=libqti-perfd-client.so
 ro.vendor.perf-hal.ver=2.3
 ro.vendor.perf.scroll_opt=1
+vendor.debug.enable.lm=false
 
 # Radio (Wi-Fi only device - cellular radio scan / RCS / ATFWD disabled)
 persist.vendor.radio.atfwd.start=false
@@ -294,10 +295,10 @@ ro.surface_flinger.max_virtual_display_dimension=4096
 ro.surface_flinger.primary_display_orientation=ORIENTATION_180
 ro.surface_flinger.protected_contents=true
 ro.surface_flinger.set_display_power_timer_ms=1000
-ro.surface_flinger.set_idle_timer_ms=2000
-ro.surface_flinger.set_touch_timer_ms=3000
+ro.surface_flinger.set_idle_timer_ms=500
+ro.surface_flinger.set_touch_timer_ms=2000
 ro.surface_flinger.use_color_management=true
-ro.surface_flinger.use_content_detection_for_refresh_rate=false
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
 
 # USB

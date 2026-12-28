@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 utrcepu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/bypass_title">
+
+    <PreferenceCategory android:title="@string/cat_status">
+        <Preference
+            android:key="bypass_live_status"
+            android:icon="@drawable/ic_bypass_charging"
+            android:selectable="false"
+            android:title="@string/status_unplugged" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_manual">
+        <SwitchPreferenceCompat
+            android:key="bypass_now"
+            android:defaultValue="false"
+            android:title="@string/bypass_now_title"
+            android:summary="@string/bypass_now_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_auto_percent">
+        <SwitchPreferenceCompat
+            android:key="pct_enabled"
+            android:defaultValue="false"
+            android:title="@string/pct_enabled_title"
+            android:summary="@string/pct_enabled_summary" />
+        <SeekBarPreference
+            android:key="pct_limit"
+            android:dependency="pct_enabled"
+            android:defaultValue="80"
+            android:max="95"
+            app:min="20"
+            app:showSeekBarValue="true"
+            android:title="@string/pct_limit_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_auto_conditions">
+        <SwitchPreferenceCompat
+            android:key="temp_enabled"
+            android:defaultValue="false"
+            android:title="@string/temp_enabled_title"
+            android:summary="@string/temp_enabled_summary" />
+        <SeekBarPreference
+            android:key="temp_limit"
+            android:dependency="temp_enabled"
+            android:defaultValue="40"
+            android:max="45"
+            app:min="36"
+            app:showSeekBarValue="true"
+            android:title="@string/temp_limit_title" />
+        <SwitchPreferenceCompat
+            android:key="screen_on_enabled"
+            android:defaultValue="false"
+            android:title="@string/screen_on_title"
+            android:summary="@string/screen_on_summary" />
+        <SwitchPreferenceCompat
+            android:key="app_trigger_enabled"
+            android:defaultValue="false"
+            android:title="@string/app_trigger_title"
+            android:summary="@string/app_trigger_summary" />
+        <Preference
+            android:key="app_trigger_pick"
+            android:dependency="app_trigger_enabled"
+            android:title="@string/app_trigger_pick_title"
+            android:summary="@string/app_trigger_pick_none" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_safety">
+        <Preference
+            android:selectable="false"
+            android:title="@string/safety_note_title"
+            android:summary="@string/safety_note_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>
