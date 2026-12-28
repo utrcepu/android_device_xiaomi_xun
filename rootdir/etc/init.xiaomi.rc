@@ -1,3 +1,8 @@
+on early-boot
+    # Touchpanel (set ownership early before PowerHAL/system_server race)
+    chmod 0660 /proc/tp_gesture
+    chown system system /proc/tp_gesture
+
 on boot
     # Touchpanel
     chmod 0660 /proc/tp_gesture
