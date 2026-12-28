@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.UserHandle;
 import android.service.quicksettings.TileService;
 
 public class BypassReceiver extends BroadcastReceiver {
@@ -26,7 +27,7 @@ public class BypassReceiver extends BroadcastReceiver {
         } else if (Intent.ACTION_POWER_CONNECTED.equals(action)) {
             BypassController.syncService(context);
         } else if (Intent.ACTION_POWER_DISCONNECTED.equals(action)) {
-            context.stopService(new Intent(context, BypassService.class));
+            context.stopServiceAsUser(new Intent(context, BypassService.class), UserHandle.CURRENT);
             BypassController.forceRestoreCharging(context);
         }
         TileService.requestListeningState(context,

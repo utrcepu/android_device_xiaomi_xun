@@ -18,6 +18,7 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.RemoteException;
 import android.os.ServiceManager;
+import android.os.UserHandle;
 import android.util.Log;
 
 import vendor.lineage.health.IChargingControl;
@@ -353,9 +354,9 @@ public final class BypassController {
         BypassPrefs prefs = new BypassPrefs(context);
         Intent svc = new Intent(context, BypassService.class);
         if (isPlugged(context) && prefs.hasAnyActiveRule()) {
-            context.startForegroundService(svc);
+            context.startForegroundServiceAsUser(svc, UserHandle.CURRENT);
         } else {
-            context.stopService(svc);
+            context.stopServiceAsUser(svc, UserHandle.CURRENT);
             forceRestoreCharging(context);
         }
     }

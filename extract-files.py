@@ -98,6 +98,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/soundfx/libdlbvol.so',
         'vendor/lib/soundfx/libhwdap.so',
         'vendor/lib64/hw/displayfeature.default.so',
+        'vendor/lib64/libcamera2ndk_vendor.so',
         'vendor/lib64/libdlbdsservice.so',
         'vendor/lib64/libdlbpreg.so',
         'vendor/lib64/libqc2audio_hwaudiocodec.so',

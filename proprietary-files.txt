@@ -307,6 +307,7 @@ vendor/lib64/libbitmlengine.so
 vendor/lib64/libc++_shared.so
 vendor/lib64/libcalculator.so
 vendor/lib64/libcalculator_htp.so
+vendor/lib64/libcamera2ndk_vendor.so|428e2beaf9b0b0d6ead88eb0afe27501e9ccdf90
 vendor/lib64/libcamera_nn_stub.so
 vendor/lib64/libcamera_scene.so
 vendor/lib64/libcamerapostproc.so
@@ -1291,7 +1292,8 @@ vendor/lib64/libssc.so|31cf8af61682daaf7ce1ed9abc0e3795edde1145
 vendor/lib64/libssc_default_listener.so|8d2def9e036d550a6bc60e577b5ccb44b84bc7e3
 vendor/lib64/libsysmon_cdsp_skel.so|6cec81f8efbe32c8e5a3440ede30e442a041798e
 vendor/lib64/libsystem_health_mon.so|cc31b98aedb78c018689e8942eb534751f87ad11
-vendor/lib64/sensors.ssc.so|7600b8522c62f0845f8ca8738962cb2292858892
+# Stock xun sensors.ssc.so (includes CameraControlMgrImp virtual ALS; requires libcamera2ndk_vendor.so)
+vendor/lib64/sensors.ssc.so|e1c7b6639f4d54461d47351cc7bec0c3ad674494
 
 # Sensors Calibrations
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service

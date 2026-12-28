@@ -1,0 +1,5 @@
+# Allow virtual light sensor (xun sensors.ssc.so via libcamera2ndk_vendor) to access cameraserver
+allow hal_sensors_default fwk_camera_hwservice:hwservice_manager find;
+allow hal_sensors_default hidl_token_hwservice:hwservice_manager find;
+binder_call(hal_sensors_default, cameraserver)
+binder_call(cameraserver, hal_sensors_default)
