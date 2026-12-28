@@ -36,7 +36,7 @@
     <string name="bypass_now_summary">Immediately stop charging the battery while plugged in (resets on reboot)</string>
 
     <string name="pct_enabled_title">Limit charging percentage</string>
-    <string name="pct_enabled_summary">Enter bypass at target % and resume 2% below it</string>
+    <string name="pct_enabled_summary" formatted="false">Enter bypass at target % and resume 2% below it</string>
     <string name="pct_limit_title">Target percentage</string>
     <string name="pct_limit_summary">Stop charging at %1$d%%</string>
 

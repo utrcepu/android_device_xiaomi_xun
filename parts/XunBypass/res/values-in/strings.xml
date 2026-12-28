@@ -36,7 +36,7 @@
     <string name="bypass_now_summary">Hentikan pengisian baterai seketika saat tercolok (direset saat reboot)</string>
 
     <string name="pct_enabled_title">Batas persentase otomatis</string>
-    <string name="pct_enabled_summary">Masuk bypass di target % dan lanjut mengisi di bawah target − 2%</string>
+    <string name="pct_enabled_summary" formatted="false">Masuk bypass di target % dan lanjut mengisi di bawah target − 2%</string>
     <string name="pct_limit_title">Target persentase</string>
     <string name="pct_limit_summary">Hentikan pengisian di %1$d%%</string>
 
