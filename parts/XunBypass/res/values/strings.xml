@@ -29,7 +29,14 @@
 
     <string name="hal_enabled">Charging enabled</string>
     <string name="hal_bypass">FCC 0 mA (bypass)</string>
+    <string name="hal_unknown">Unknown (FCC not 0/3600)</string>
     <string name="hal_unavailable">Unavailable</string>
+    <string name="current_flow_bypass">Flow: ~0 mA (ideal AC bypass)</string>
+    <string name="current_flow_shortfall">Flow: battery discharging %1$d mA (charger weaker than load; AC not cut)</string>
+    <string name="current_flow_charging">Flow: charging battery +%1$d mA</string>
+    <string name="notif_channel_bypass">Bypass Charging Monitor</string>
+    <string name="notif_bypass_title">Bypass Charging</string>
+    <string name="notif_bypass_text">Monitoring charger state (%1$s)</string>
     <string name="bypass_charger_tip">Use a ≥10W/PD wall charger for ~0 mA battery current during heavy gaming.</string>
 
     <string name="bypass_now_title">Bypass Charging Now</string>

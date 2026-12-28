@@ -6,6 +6,10 @@
 package org.utrcepu.xunbypass;
 
 import android.app.ActivityTaskManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.Service;
 import android.app.TaskStackListener;
 import android.content.BroadcastReceiver;
@@ -13,6 +17,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ServiceInfo;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -27,6 +32,8 @@ import android.util.Log;
  */
 public class BypassService extends Service {
     private static final String TAG = "XunBypassService";
+    private static final String CHANNEL_ID = "xun_bypass_monitor";
+    private static final int NOTIFICATION_ID = 4101;
 
     private Handler mHandler;
     private boolean mReceiversRegistered = false;
@@ -64,6 +71,8 @@ public class BypassService extends Service {
     public void onCreate() {
         super.onCreate();
         mHandler = new Handler(Looper.getMainLooper());
+        ensureNotificationChannel();
+        promoteForeground(getString(R.string.status_charging));
         IntentFilter filter = new IntentFilter();
         filter.addAction(Intent.ACTION_BATTERY_CHANGED);
         filter.addAction(Intent.ACTION_SCREEN_ON);
@@ -75,17 +84,50 @@ public class BypassService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        promoteForeground(getString(R.string.status_charging));
         BypassPrefs prefs = new BypassPrefs(this);
         if (!BypassController.isPlugged(this) || !prefs.hasAnyActiveRule()) {
             BypassController.forceRestoreCharging(this);
             requestTileUpdate();
+            stopForeground(STOP_FOREGROUND_REMOVE);
             stopSelf();
             return START_NOT_STICKY;
         }
-        BypassController.evaluateAndApply(this, null);
+        BypassController.Status st = BypassController.evaluateAndApply(this, null);
+        promoteForeground(st.reason);
         updateTaskListenerState();
         requestTileUpdate();
         return START_STICKY;
+    }
+
+    private void ensureNotificationChannel() {
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        if (nm == null) return;
+        NotificationChannel ch = new NotificationChannel(
+                CHANNEL_ID,
+                getString(R.string.notif_channel_bypass),
+                NotificationManager.IMPORTANCE_MIN);
+        ch.setShowBadge(false);
+        ch.setSound(null, null);
+        ch.enableVibration(false);
+        nm.createNotificationChannel(ch);
+    }
+
+    private void promoteForeground(String detail) {
+        Intent launch = new Intent(this, BypassSettingsActivity.class);
+        PendingIntent pi = PendingIntent.getActivity(
+                this, 0, launch,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification notif = new Notification.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_bypass_charging)
+                .setContentTitle(getString(R.string.notif_bypass_title))
+                .setContentText(getString(R.string.notif_bypass_text,
+                        detail != null ? detail : ""))
+                .setContentIntent(pi)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .build();
+        startForeground(NOTIFICATION_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
     }
 
     private void updateTaskListenerState() {

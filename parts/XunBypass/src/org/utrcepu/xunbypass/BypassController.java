@@ -22,6 +22,8 @@ import android.util.Log;
 
 import vendor.lineage.health.IChargingControl;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.util.Set;
 
 /**
@@ -35,6 +37,9 @@ public final class BypassController {
     private static final String HAL_SERVICE = IChargingControl.DESCRIPTOR + "/default";
     private static final Uri LINEAGE_SETTINGS_URI = Uri.parse("content://lineagesettings");
     private static final String KEY_CHARGING_CONTROL_ENABLED = "charging_control_enabled";
+    private static final String SYSFS_BBC_STATUS = "/sys/class/power_supply/bbc/status";
+    private static final String SYSFS_BAT_FCC_MAX =
+            "/sys/class/power_supply/battery/constant_charge_current_max";
 
     public static final class Status {
         public final boolean plugged;
@@ -42,6 +47,8 @@ public final class BypassController {
         public final boolean safetyFloorHit;
         public final boolean halAvailable;
         public final Boolean halChargingEnabled;
+        public final String bbcStatus;
+        public final int fccMaxMa;
         public final int batteryPct;
         public final float tempC;
         public final int currentMa;
@@ -50,12 +57,15 @@ public final class BypassController {
 
         Status(boolean plugged, boolean bypassActive, boolean safetyFloorHit,
                 boolean halAvailable, Boolean halChargingEnabled,
+                String bbcStatus, int fccMaxMa,
                 int batteryPct, float tempC, int currentMa, int voltageMv, String reason) {
             this.plugged = plugged;
             this.bypassActive = bypassActive;
             this.safetyFloorHit = safetyFloorHit;
             this.halAvailable = halAvailable;
             this.halChargingEnabled = halChargingEnabled;
+            this.bbcStatus = bbcStatus;
+            this.fccMaxMa = fccMaxMa;
             this.batteryPct = batteryPct;
             this.tempC = tempC;
             this.currentMa = currentMa;
@@ -293,8 +303,29 @@ public final class BypassController {
 
         boolean halAvail = getHal() != null;
         Boolean halEnabled = halAvail ? getHalChargingEnabled() : null;
+        String bbcStatus = readSysfsString(SYSFS_BBC_STATUS);
+        int fccMaxMa = readSysfsInt(SYSFS_BAT_FCC_MAX, -1);
         return new Status(plugged, shouldBypass, safetyHit, halAvail, halEnabled,
-                pct, tempC, currentMa, voltageMv, reason);
+                bbcStatus, fccMaxMa, pct, tempC, currentMa, voltageMv, reason);
+    }
+
+    private static String readSysfsString(String path) {
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String line = br.readLine();
+            return line != null ? line.trim() : "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private static int readSysfsInt(String path, int fallback) {
+        String s = readSysfsString(path);
+        if (s.isEmpty()) return fallback;
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     public static void forceRestoreCharging(Context context) {
@@ -322,7 +353,7 @@ public final class BypassController {
         BypassPrefs prefs = new BypassPrefs(context);
         Intent svc = new Intent(context, BypassService.class);
         if (isPlugged(context) && prefs.hasAnyActiveRule()) {
-            context.startService(svc);
+            context.startForegroundService(svc);
         } else {
             context.stopService(svc);
             forceRestoreCharging(context);

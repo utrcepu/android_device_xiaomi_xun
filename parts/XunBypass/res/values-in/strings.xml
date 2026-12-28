@@ -29,7 +29,14 @@
 
     <string name="hal_enabled">Pengisian aktif</string>
     <string name="hal_bypass">FCC 0 mA (bypass)</string>
+    <string name="hal_unknown">Tidak diketahui (FCC bukan 0/3600)</string>
     <string name="hal_unavailable">Tidak tersedia</string>
+    <string name="current_flow_bypass">Arus: ~0 mA (bypass AC ideal)</string>
+    <string name="current_flow_shortfall">Arus: baterai terpakai %1$d mA (daya charger &lt; beban; AC tidak terputus)</string>
+    <string name="current_flow_charging">Arus: mengisi baterai +%1$d mA</string>
+    <string name="notif_channel_bypass">Monitor Bypass Charging</string>
+    <string name="notif_bypass_title">Bypass Charging</string>
+    <string name="notif_bypass_text">Memantau kondisi charger (%1$s)</string>
     <string name="bypass_charger_tip">Gunakan charger dinding ≥10W/PD agar arus baterai ~0 mA saat gaming berat.</string>
 
     <string name="bypass_now_title">Bypass Charging Now</string>

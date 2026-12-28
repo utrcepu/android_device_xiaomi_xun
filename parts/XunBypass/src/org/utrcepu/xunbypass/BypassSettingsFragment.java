@@ -28,6 +28,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class BypassSettingsFragment extends PreferenceFragmentCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener {
@@ -37,6 +39,7 @@ public class BypassSettingsFragment extends PreferenceFragmentCompat
     private static final long STATUS_REFRESH_MS = 2000L;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService mEvalExecutor = Executors.newSingleThreadExecutor();
     private BypassPrefs mPrefs;
     private Preference mStatusPref;
     private Preference mPickAppsPref;
@@ -98,6 +101,12 @@ public class BypassSettingsFragment extends PreferenceFragmentCompat
     }
 
     @Override
+    public void onDestroy() {
+        mEvalExecutor.shutdownNow();
+        super.onDestroy();
+    }
+
+    @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         if (key == null) return;
         if (BypassPrefs.KEY_PCT_LIMIT.equals(key) && mPctLimitPref != null) {
@@ -120,34 +129,62 @@ public class BypassSettingsFragment extends PreferenceFragmentCompat
 
     private void refreshStatus() {
         if (mStatusPref == null || !isAdded()) return;
-        BypassController.Status st = BypassController.evaluateAndApply(requireContext(), null);
-        String stateTitle;
-        if (!st.plugged) {
-            stateTitle = getString(R.string.status_unplugged);
-        } else if (st.bypassActive) {
-            stateTitle = getString(R.string.status_bypass_active);
-        } else if (st.safetyFloorHit) {
-            stateTitle = getString(R.string.status_safety_floor, BypassPrefs.SAFETY_MIN_PCT);
-        } else {
-            stateTitle = getString(R.string.status_charging);
-        }
-        mStatusPref.setTitle(stateTitle);
+        final android.content.Context appCtx = requireContext().getApplicationContext();
+        mEvalExecutor.execute(() -> {
+            BypassController.Status st = BypassController.evaluateAndApply(appCtx, null);
+            mHandler.post(() -> {
+                if (mStatusPref == null || !isAdded()) return;
+                String stateTitle;
+                if (!st.plugged) {
+                    stateTitle = getString(R.string.status_unplugged);
+                } else if (st.bypassActive) {
+                    stateTitle = getString(R.string.status_bypass_active);
+                } else if (st.safetyFloorHit) {
+                    stateTitle = getString(R.string.status_safety_floor, BypassPrefs.SAFETY_MIN_PCT);
+                } else {
+                    stateTitle = getString(R.string.status_charging);
+                }
+                mStatusPref.setTitle(stateTitle);
 
-        String halState = !st.halAvailable
-                ? getString(R.string.hal_unavailable)
-                : (Boolean.TRUE.equals(st.halChargingEnabled)
-                        ? getString(R.string.hal_enabled)
-                        : getString(R.string.hal_bypass));
-        String summary = String.format(Locale.US,
-                "%s\n%d%%  •  %.1f°C  •  %d mA  •  %d mV\nHAL: %s\n%s",
-                st.reason,
-                st.batteryPct,
-                st.tempC,
-                st.currentMa,
-                st.voltageMv,
-                halState,
-                getString(R.string.bypass_charger_tip));
-        mStatusPref.setSummary(summary);
+                String halState;
+                if (!st.halAvailable) {
+                    halState = getString(R.string.hal_unavailable);
+                } else if (st.halChargingEnabled == null) {
+                    halState = getString(R.string.hal_unknown);
+                } else if (st.halChargingEnabled) {
+                    halState = getString(R.string.hal_enabled);
+                } else {
+                    halState = getString(R.string.hal_bypass);
+                }
+
+                String flowLine = "";
+                if (st.plugged) {
+                    if (st.currentMa < -20) {
+                        flowLine = "\n" + getString(R.string.current_flow_shortfall, st.currentMa);
+                    } else if (st.currentMa > 20) {
+                        flowLine = "\n" + getString(R.string.current_flow_charging, st.currentMa);
+                    } else {
+                        flowLine = "\n" + getString(R.string.current_flow_bypass);
+                    }
+                }
+
+                String bbcInfo = st.bbcStatus.isEmpty() ? "" : ("  •  SC89890H: " + st.bbcStatus);
+                String fccInfo = st.fccMaxMa >= 0 ? ("  •  FCC max: " + st.fccMaxMa) : "";
+                String summary = String.format(Locale.US,
+                        "%s\n%d%%  •  %.1f°C  •  %d mA  •  %d mV\nHAL: %s%s%s%s\n%s",
+                        st.reason,
+                        st.batteryPct,
+                        st.tempC,
+                        st.currentMa,
+                        st.voltageMv,
+                        halState,
+                        bbcInfo,
+                        fccInfo,
+                        flowLine,
+                        getString(R.string.bypass_charger_tip));
+                mStatusPref.setSummary(summary);
+            });
+        });
     }
 
     private void updateAppPickerSummary() {
