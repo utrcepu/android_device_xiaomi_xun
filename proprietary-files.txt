@@ -1286,7 +1286,8 @@ vendor/lib64/libsns_device_mode_stub.so|87966df920037008da550bb6a532c270db0e45b0
 vendor/lib64/libsns_fastRPC_util.so|089521ea311d234837ed107900ea7465a8ea0b4c
 vendor/lib64/libsns_low_lat_stream_stub.so|319cd47ac1fea8f3495973d89a08e31ddbd9855e
 vendor/lib64/libsns_registry_skel.so|b4ebf2a84aae187330512fdb01a49280b8ccadff
-vendor/lib64/libsnsapi.so|239ffcdf009d6dce037c4fd925ac7d8ec04dee90
+# Stock xun libsnsapi.so (provides sns_vir_light_data for xun sensors.ssc.so)
+vendor/lib64/libsnsapi.so|aaa7512d457500a484dc039010e76473c8cbd990
 vendor/lib64/libsnsdiaglog.so|45d0d230936fc3c8d1bd292d7cf884075a150cc1
 vendor/lib64/libssc.so|31cf8af61682daaf7ce1ed9abc0e3795edde1145
 vendor/lib64/libssc_default_listener.so|8d2def9e036d550a6bc60e577b5ccb44b84bc7e3
