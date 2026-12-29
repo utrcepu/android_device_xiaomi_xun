@@ -1,0 +1,2 @@
+# Allow XunTouch (system_app) to sync touch panel edge-rejection angle on rotation
+allow system_app proc_tp_grip:file rw_file_perms;

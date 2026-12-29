@@ -228,7 +228,8 @@ PRODUCT_PACKAGES += \
 # Lineage Health (True NVDC AC Bypass on SC89890H via bbc/current_now FCC voter)
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default \
-    XunBypass
+    XunBypass \
+    XunTouch
 
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/bbc/current_now)
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,3600)

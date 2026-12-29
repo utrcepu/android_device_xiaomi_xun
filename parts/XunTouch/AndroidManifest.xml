@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 utrcepu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.utrcepu.xuntouch"
+    android:sharedUserId="android.uid.system">
+
+    <application
+        android:name=".XunTouchApp"
+        android:allowBackup="false"
+        android:directBootAware="true"
+        android:label="XunTouch"
+        android:persistent="true" />
+</manifest>
