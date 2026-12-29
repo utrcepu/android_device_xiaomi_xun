@@ -4,6 +4,7 @@ allow hal_sensors_default hidl_token_hwservice:hwservice_manager find;
 binder_call(hal_sensors_default, cameraserver)
 binder_call(cameraserver, hal_sensors_default)
 
-# Allow virtual light sensor camera stack to read camera config properties
+# Allow virtual light sensor camera stack to read/update camera config properties (e.g. persist.vendor.camera.als.scene)
 get_prop(hal_sensors_default, camera_config_prop)
 get_prop(hal_sensors_default, vendor_camera_prop)
+set_prop(hal_sensors_default, vendor_camera_prop)
